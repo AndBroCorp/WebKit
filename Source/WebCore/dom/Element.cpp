@@ -2790,8 +2790,6 @@ RenderRegion* Element::renderRegion() const
     return 0;
 }
 
-#if ENABLE(CSS_REGIONS)
-
 bool Element::shouldMoveToFlowThread(RenderStyle* styleToUse) const
 {
     ASSERT(styleToUse);
@@ -2809,6 +2807,8 @@ bool Element::shouldMoveToFlowThread(RenderStyle* styleToUse) const
 
     return !isRegisteredWithNamedFlow();
 }
+
+#if ENABLE(CSS_REGIONS)
 
 const AtomicString& Element::webkitRegionOverset() const
 {
